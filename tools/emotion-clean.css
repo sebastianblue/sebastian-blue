@@ -1,0 +1,19 @@
+/* Readymag runtime (emotion) text styles collected from the live pages; zoom compensation removed */
+.css-1hjul1e .public-DraftEditor-content { overflow-wrap: break-word; white-space: normal !important; }
+.css-1hjul1e .text-viewer { overflow-wrap: break-word; white-space: normal; }
+.css-1hjul1e div[data-contents="true"], .css-1hjul1e .text-viewer { font-feature-settings: "liga" 0, "rlig" 0, "dlig" 0, "hlig" 0, "smcp" 0; -webkit-line-break: after-white-space; white-space: pre-wrap; text-rendering: optimizelegibility; -webkit-font-smoothing: antialiased; }
+.css-1hjul1e { box-sizing: border-box; display: flex; flex-direction: column; height: auto; -webkit-box-pack: start; justify-content: flex-start; --editor-border-color: transparent; direction: ltr; overflow: visible; }
+.css-4rc6pl .public-DraftEditor-content { overflow-wrap: break-word; white-space: normal !important; }
+.css-4rc6pl .text-viewer { overflow-wrap: break-word; white-space: normal; }
+.css-4rc6pl > div { min-height: 100%; column-fill: auto; column-count: 3; column-gap: 9px; }
+.css-4rc6pl div[data-contents="true"], .css-4rc6pl .text-viewer { font-feature-settings: "liga" 0, "rlig" 0, "dlig" 0, "hlig" 0, "smcp" 0; -webkit-line-break: after-white-space; white-space: pre-wrap; text-rendering: optimizelegibility; -webkit-font-smoothing: antialiased; }
+.css-4rc6pl { box-sizing: border-box; display: flex; flex-direction: column; -webkit-box-pack: start; justify-content: flex-start; --editor-border-color: transparent; direction: ltr; overflow: hidden; }
+.css-lwvev3 .public-DraftEditor-content { overflow-wrap: break-word; white-space: normal !important; }
+.css-lwvev3 .text-viewer { overflow-wrap: break-word; white-space: normal; }
+.css-lwvev3 > div { min-height: 100%; column-fill: auto; column-count: 2; column-gap: 33px; }
+.css-lwvev3 div[data-contents="true"], .css-lwvev3 .text-viewer { font-feature-settings: "liga" 0, "rlig" 0, "dlig" 0, "hlig" 0, "smcp" 0; -webkit-line-break: after-white-space; white-space: pre-wrap; text-rendering: optimizelegibility; -webkit-font-smoothing: antialiased; }
+.css-lwvev3 { box-sizing: border-box; display: flex; flex-direction: column; -webkit-box-pack: start; justify-content: flex-start; --editor-border-color: transparent; direction: ltr; overflow: hidden; }
+.css-q2pcac .public-DraftEditor-content { overflow-wrap: break-word; white-space: normal !important; }
+.css-q2pcac .text-viewer { overflow-wrap: break-word; white-space: normal; }
+.css-q2pcac div[data-contents="true"], .css-q2pcac .text-viewer { font-feature-settings: "liga" 0, "rlig" 0, "dlig" 0, "hlig" 0, "smcp" 0; -webkit-line-break: after-white-space; white-space: pre-wrap; text-rendering: optimizelegibility; -webkit-font-smoothing: antialiased; }
+.css-q2pcac { box-sizing: border-box; display: flex; flex-direction: column; -webkit-box-pack: start; justify-content: flex-start; --editor-border-color: transparent; direction: ltr; overflow: visible; }
