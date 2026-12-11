@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horror D3 Dice Roller</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: 'Creepster', Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: crimson;
+      margin-top: 20px;
+    }
+
+    .container {
+      margin: 20px auto;
+      max-width: 90%;
+    }
+
+    label {
+      font-size: 1.5rem;
+    }
+
+    input {
+      font-size: 1.2rem;
+      padding: 5px;
+      margin: 10px;
+      border: 2px solid crimson;
+      border-radius: 5px;
+      background-color: black;
+      color: white;
+      max-width: 100px;
+    }
+
+    button {
+      font-size: 1.2rem;
+      padding: 10px 20px;
+      margin: 10px;
+      background-color: crimson;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      width: auto;
+    }
+
+    button:hover {
+      background-color: darkred;
+    }
+
+    .dice {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .die {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      border: 3px solid crimson;
+      border-radius: 10px;
+      background-color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 10px crimson;
+    }
+
+    .pip {
+      width: 12px;
+      height: 12px;
+      background-color: white;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .pip.center { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .pip.top-left { top: 20%; left: 20%; }
+    .pip.bottom-right { bottom: 20%; right: 20%; }
+
+    .total {
+      font-size: 1.5rem;
+      color: crimson;
+      margin-top: 20px;
+    }
+
+    .history {
+      margin-top: 30px;
+      padding: 10px;
+      background-color: #1a1a1a;
+      border: 2px solid crimson;
+      border-radius: 10px;
+      color: white;
+      max-width: 90%;
+      height: 150px;
+      overflow-y: auto;
+      margin: 20px auto;
+    }
+
+    .history h2 {
+      font-size: 2rem;
+      color: crimson;
+    }
+
+    .history p {
+      font-size: 1rem;
+      font-family: monospace;
+      color: white;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      label, button {
+        font-size: 1rem;
+      }
+
+      .die {
+        width: 50px;
+        height: 50px;
+      }
+
+      .pip {
+        width: 10px;
+        height: 10px;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+</head>
+<body>
+  <h1>D3 Dice Roller of Doom</h1>
+  <div class="container">
+    <label for="diceInput">Number of Dice:</label>
+    <input type="number" id="diceInput" min="1" value="1">
+    <button onclick="rollDice()">Roll!</button>
+    <div id="result" class="dice"></div>
+    <div id="total" class="total"></div>
+  </div>
+
+  <div class="history">
+    <h2>Roll History</h2>
+    <div id="historyLog"></div>
+  </div>
+
+  <script>
+    function rollDice() {
+      const numDice = document.getElementById('diceInput').value;
+      const resultDiv = document.getElementById('result');
+      const totalDiv = document.getElementById('total');
+      const historyLog = document.getElementById('historyLog');
+      
+      // Clear previous results
+      resultDiv.innerHTML = '';
+      totalDiv.innerHTML = '';
+
+      let results = [];
+      let total = 0;
+
+      for (let i = 0; i < numDice; i++) {
+        const roll = Math.floor(Math.random() * 3); // 0, 1, or 2
+        results.push(roll);
+        total += roll;
+
+        // Create die element
+        const dieDiv = document.createElement('div');
+        dieDiv.className = 'die';
+
+        // Add pips based on the roll
+        if (roll === 1) {
+          dieDiv.innerHTML = '<div class="pip center"></div>';
+        } else if (roll === 2) {
+          dieDiv.innerHTML = `
+            <div class="pip top-left"></div>
+            <div class="pip bottom-right"></div>
+          `;
+        } else if (roll === 0) {
+          dieDiv.innerHTML = ''; // No pips for 0
+        }
+
+        resultDiv.appendChild(dieDiv);
+      }
+
+      // Display total
+      totalDiv.textContent = `Total: ${total}`;
+
+      // Add to roll history
+      const historyEntry = document.createElement('p');
+      historyEntry.textContent = `Rolled ${numDice} dice: ${results.join(', ')} (Total: ${total})`;
+      historyLog.appendChild(historyEntry);
+
+      // Auto-scroll to the latest entry
+      historyLog.scrollTop = historyLog.scrollHeight;
+    }
+  </script>
+</body>
+</html>
