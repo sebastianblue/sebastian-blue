@@ -235,6 +235,7 @@ def process_fragment(frag, uri, wmap, prefix):
         href = a.get('href', '')
         if 'anchor-link' in (a.get('class') or []) or a.has_attr('data-anchor-link-pos'):
             tgt = by_id.get(a.get('data-page-id')) or by_uri.get(a.get('data-page-uri')) or by_num.get(a.get('data-page-uri'))
+            if tgt and tgt['uri'] == 'home-old': tgt = by_uri['home']   # same layout; never send visitors to the old copy
             pos = a.get('data-anchor-link-pos', '0')
             tu = tgt['uri'] if tgt else uri
             a['href'] = ('#' if tu == uri else prefix + page_dir(tu) + '#') + 'pos-' + pos
@@ -249,6 +250,7 @@ def process_fragment(frag, uri, wmap, prefix):
             path = m.group(1).strip('/')
             first = path.split('/')[0] if path else 'home'
             tgt = by_uri.get(first) or by_num.get(first)
+            if tgt and tgt['uri'] == 'home-old': tgt = by_uri['home']
             if tgt: a['href'] = prefix + page_dir(tgt['uri']) or './'
         if href.startswith('javascript:'):
             del a['href']
@@ -429,6 +431,11 @@ def main():
     except Exception as e: print('favicon failed', e)
     left = sum(len(re.findall(r'@@ASSET', open(f).read())) for f in glob.glob(os.path.join(SITE, '**', '*.html'), recursive=True))
     print('unresolved asset tokens:', left)
+    # hand-made pages (tools/overrides/<page>/index.html) replace the Readymag export
+    import shutil
+    ov = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'overrides')
+    if os.path.isdir(ov):
+        shutil.copytree(ov, SITE, dirs_exist_ok=True)
     # titles, descriptions, share cards, alt text, sitemap
     import subprocess, sys
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'seo.py')], check=True)

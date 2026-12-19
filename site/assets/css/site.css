@@ -37,3 +37,8 @@ a[data-pos], a[data-back] { cursor: pointer; }
 .sb-play::before { content: ""; position: absolute; inset: 14% 14% 14% 24%; background: #fff;
   clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .sb-video.playing .sb-play { opacity: 0; pointer-events: none; }
+
+/* ASCII doodles the visitor can drag around (site.js). touch-action only on them, so the page still scrolls elsewhere. */
+.sb-drag { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.sb-drag.dragging { cursor: grabbing; will-change: transform; }
+html.sb-dragging, html.sb-dragging * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
