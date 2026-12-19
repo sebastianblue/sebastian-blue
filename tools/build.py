@@ -290,6 +290,14 @@ PAGE_TMPL = '''<!doctype html>
 <link rel="stylesheet" href="{prefix}assets/css/emotion.css">
 <link rel="stylesheet" href="{prefix}assets/css/fonts.css">
 <link rel="stylesheet" href="{prefix}assets/css/site.css">
+<!-- Google tag (gtag.js), from the Readymag project's custom head code -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P06BVXP7BB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', 'G-P06BVXP7BB');
+</script>
 </head>
 <body data-page="{uri}" style="background:{bgc}">
 {views}
