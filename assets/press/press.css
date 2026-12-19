@@ -233,3 +233,5 @@ img { display: block; max-width: 100%; height: auto; }
   .note:nth-child(even) { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .poster { transition: none; } }
+.note .ctx { margin: 0 0 10px; font: 400 13px/1.35 var(--ocr); letter-spacing: -0.05em; color: var(--navy); }
+.note:first-child blockquote { font-size: clamp(26px, 2.8vw, 38px); }
