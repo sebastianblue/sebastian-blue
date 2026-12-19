@@ -22,3 +22,23 @@
     el.addEventListener('pointercancel', end);
   });
 })();
+
+// Zigzag board: each right-hand clipping starts about halfway down the one before it.
+(function () {
+  var board = document.querySelector('.board');
+  if (!board) return;
+  function tuck() {
+    var clips = board.children;
+    for (var i = 1; i < clips.length; i += 2) {
+      var prev = clips[i - 1];
+      // pull it up beside the previous card, but never so far that the next left-hand card collides with that one
+      var up = Math.min(prev.offsetHeight * 0.55, clips[i].offsetHeight - 40);
+      clips[i].style.setProperty('--tuck', -Math.max(0, Math.round(up)) + 'px');
+    }
+  }
+  var t;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(tuck, 150); });
+  window.addEventListener('load', tuck);
+  [].forEach.call(board.querySelectorAll('img'), function (img) { if (!img.complete) img.addEventListener('load', tuck); });
+  tuck();
+})();

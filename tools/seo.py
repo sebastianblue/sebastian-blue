@@ -70,7 +70,7 @@ PAGES = {
             'The Chocolate Project, The Lighthouse Initiative and Mint Magazine.', True),
     'press': ('Press | Sebastian Blue Hochman',
               'Press about Sebastian Blue Hochman: Edinburgh Fringe reviews of Book of Dew and '
-              'Thorn and Petal Stick, the TABLEWORK podcast, The Stanford Daily, Palo Alto Online, '
+              'Thorn and Petal Stick, Stanford Daily reviews, the TABLEWORK podcast, Palo Alto Online, '
               'and the Argonaut cover story on his Tempest concept album.', True),
     'contact': ('Contact | Sebastian Blue Hochman',
                 'Get in touch with Sebastian Blue Hochman by email, Instagram or LinkedIn.', True),
