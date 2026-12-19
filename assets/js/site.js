@@ -119,7 +119,7 @@
     el.style.rotate = k(f.r, t.r) + 'deg';
     el.style.translate = k(f.x, t.x) + 'px ' + k(f.y, t.y) + 'px';
   }
-  var scrollers = [];
+  var scrollers = [], loaders = [];
   Object.keys(animData).forEach(function (id) {
     [].forEach.call(document.querySelectorAll('.rmwidget[data-id="' + id + '"]'), function (w) {
       var el = target(w);
@@ -130,18 +130,9 @@
       }
       animData[id].forEach(function (a) {
         if (a.t === 'load') {
-          // Readymag baked these into @keyframes on the group container; replay them instead
-          var g = w.closest('.animation-container');
-          while (g && !(g.firstElementChild && g.firstElementChild.tagName === 'STYLE')) {
-            g = g.parentElement && g.parentElement.closest('.animation-container');
-          }
-          if (!g || reduce) return;
-          var m = /@keyframes\s+([\w-]+)/.exec(g.firstElementChild.textContent);
-          if (!m) return;
-          var total = Math.max(Number(g.dataset.sbTotal || 0), (a.delay || 0) + a.dur);
-          g.dataset.sbTotal = total;
-          g.style.animation = 'none';
-          requestAnimationFrame(function () { g.style.animation = m[1] + ' ' + total + 's linear both'; });
+          // Readymag baked load animations into @keyframes on shared group containers, which
+          // replayed unreliably (some widgets never animated). Animate each widget on its own instead.
+          loaders.push({ el: el, w: w, a: a });
           return;
         }
         if (el.classList.contains('animation-container')) el.style.transform = 'none';
@@ -155,11 +146,65 @@
           var off = function () { apply(el, a, 0); };
           trig.forEach(function (t) { t.addEventListener('mouseenter', on); t.addEventListener('mouseleave', off); });
         } else if (a.t === 'scroll') {
+          // Give each scroll-animated element its own compositor layer. Without it every scroll frame
+          // repaints the element in place, which invalidates the page tiles under it; at the bottom of
+          // the home page those tiles hold several ~2000px photos, so the GPU re-rasterised them on
+          // every frame (300-500ms frames). None of these animations scale, so the layer stays sharp.
+          el.style.willChange = 'transform, opacity';
           scrollers.push({ el: el, w: w, a: a, fixed: !!w.closest('.sb-fixed') });
         }
       });
     });
   });
+  // Home hero row "MUSIC • DESIGN • WRITING • THEATER": seven hand-placed widgets. Readymag's
+  // positions assumed its own font metrics, so with the real fonts the gaps came out uneven.
+  var HERO_ROW = ['e52', 'e44', 'e53', 'e61', 'e62', 'e7c', 'e7b'].map(function (s) { return '685092723cd349bfc8942' + s; });
+  var canAnimate = !reduce && !!Element.prototype.animate;
+  // The widget's outermost animation container holds the load animation's end state inline,
+  // so animating it from the "from" state back to its own style replays the entrance.
+  function loadBox(w) {
+    var top = w;
+    for (var p = w.parentElement; p && !p.classList.contains('page-content-container'); p = p.parentElement) {
+      if (p.classList.contains('animation-container')) top = p;
+    }
+    return top;
+  }
+  var animated = [];
+  loaders.forEach(function (L) {
+    if (!canAnimate || HERO_ROW.indexOf(L.w.dataset.id) >= 0) return;
+    var box = loadBox(L.w);
+    if (animated.indexOf(box) >= 0) return;   // grouped widgets share one container
+    animated.push(box);
+    var f = L.a.from, t = L.a.to;
+    box.animate([
+      { opacity: f.o / 100, scale: String(t.s ? f.s / t.s : 1), rotate: (f.r - t.r) + 'deg', translate: (f.x - t.x) + 'px ' + (f.y - t.y) + 'px' },
+      { opacity: t.o / 100, scale: '1', rotate: '0deg', translate: '0px 0px' }
+    ], { duration: L.a.dur * 1000, delay: (L.a.delay || 0) * 1000, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'backwards' });
+  });
+  (function heroRow() {
+    var items = HERO_ROW.map(function (id) {
+      return document.querySelector('.sb-desktop .rmwidget[data-id="' + id + '"] .text-viewer > *');
+    });
+    if (items.some(function (e) { return !e; })) return;
+    function layout() {
+      items.forEach(function (e) { e.style.position = 'relative'; e.style.left = '0px'; });
+      var rs = items.map(function (e) { return (e.querySelector('span') || e).getBoundingClientRect(); });
+      var k = items[0].getBoundingClientRect().width / (items[0].offsetWidth || 1);   // screen px per page px
+      var fs = parseFloat(getComputedStyle(items[0]).fontSize) * k;
+      var gap = fs * 0.34;
+      var sum = rs.reduce(function (n, r) { return n + r.width; }, 0);
+      var center = (rs[0].left + rs[rs.length - 1].right) / 2;
+      var x = center - (sum + gap * (rs.length - 1)) / 2;
+      rs.forEach(function (r, i) { items[i].style.left = ((x - r.left) / k) + 'px'; x += r.width + gap; });
+    }
+    layout();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    if (!canAnimate) return;
+    items.forEach(function (e, i) {
+      e.animate([{ opacity: 0, translate: '0 0.35em' }, { opacity: 1, translate: '0 0' }],
+        { duration: 700, delay: 750 + i * 80, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+    });
+  })();
   function ease(kind, t) {
     if (kind === 'ease-both') return t * t * (3 - 2 * t);
     if (kind === 'ease-out') return 1 - (1 - t) * (1 - t);
@@ -167,23 +212,28 @@
     return t;
   }
   function onScroll() {
-    var vh = window.innerHeight;
-    scrollers.forEach(function (s) {
-      if (s.w.closest('.sb-view').hidden) return;
+    var vh = window.innerHeight, sy = window.scrollY;
+    // read every position first, then write, so the style writes don't force a layout per widget
+    var ps = scrollers.map(function (s) {
+      if (s.w.closest('.sb-view').hidden) return null;
       // Readymag plays a scroll animation over ~300 screen px of scrolling (any zoom), divided by its speed
       var dist = 300 / (s.a.speed || 1), p;
       if (s.fixed) {
-        p = window.scrollY / dist;            // pinned widgets: driven by page scroll
+        p = sy / dist;            // pinned widgets: driven by page scroll
       } else {
         var r = s.w.getBoundingClientRect();
         var startY = s.a.start === 'top' ? 0 : s.a.start === 'center' ? vh / 2 : vh;
         // the animation starts when the widget reaches startY, but never before scroll 0:
         // widgets already on screen at load begin at their "from" state, as on Readymag
-        var startScroll = Math.max(0, r.top + window.scrollY + (s.a.off || 0) * z - startY);
-        p = (window.scrollY - startScroll) / dist;
+        var startScroll = Math.max(0, r.top + sy + (s.a.off || 0) * z - startY);
+        p = (sy - startScroll) / dist;
       }
-      p = Math.max(0, Math.min(1, p));
-      apply(s.el, s.a, reduce ? 1 : ease(s.a.acc, p));
+      return Math.max(0, Math.min(1, p));
+    });
+    scrollers.forEach(function (s, i) {
+      if (ps[i] === null || ps[i] === s.p) return;
+      s.p = ps[i];
+      apply(s.el, s.a, reduce ? 1 : ease(s.a.acc, ps[i]));
     });
   }
   var ticking = false;
@@ -193,4 +243,57 @@
     window.addEventListener('resize', queue);
     onScroll();
   }
+
+  // ASCII-art doodles: Readymag's "Drag" modifier let visitors push them around (it left the
+  // `draggable` class on the widget). Pointer Events cover mouse, pen and touch.
+  function isAsciiArt(w) {
+    if (w.querySelector('a, button, video, iframe')) return false;
+    var t = w.textContent;
+    var word = (t.match(/[A-Za-z0-9]/g) || []).length, sym = (t.match(/[^\sA-Za-z0-9]/g) || []).length;
+    return sym > word && sym > 4;   // skips the draggable poster captions, which are file names
+  }
+  [].forEach.call(document.querySelectorAll('.rmwidget.widget-text-v3.draggable'), function (w) {
+    if (!isAsciiArt(w)) return;
+    // The drag offset goes in front of the widget's own rotate(); scroll/hover animations move the
+    // widget's container (or use the separate translate/rotate properties), so nothing collides.
+    var base = w.style.transform || '', off = { x: 0, y: 0 }, st = null;
+    w.classList.add('sb-drag');
+    function put(x, y) { w.style.transform = 'translate(' + x + 'px, ' + y + 'px) ' + base; }
+    function mid() { var r = w.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+    w.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || st) return;
+      // Measure how a local offset shows up on screen (page zoom, rotated or scaled containers),
+      // then invert it so the doodle tracks the pointer exactly.
+      var c0 = mid(); put(off.x + 100, off.y); var c1 = mid(); put(off.x, off.y + 100); var c2 = mid(); put(off.x, off.y);
+      var a = (c1[0] - c0[0]) / 100, b = (c1[1] - c0[1]) / 100, c = (c2[0] - c0[0]) / 100, d = (c2[1] - c0[1]) / 100;
+      var det = a * d - b * c || 1;
+      st = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: off.x, oy: off.y, m: [d / det, -c / det, -b / det, a / det], moved: false };
+      try { w.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();   // no text selection or native image drag
+    });
+    w.addEventListener('pointermove', function (e) {
+      if (!st || e.pointerId !== st.id) return;
+      var dx = e.clientX - st.x, dy = e.clientY - st.y;
+      if (!st.moved) {
+        if (dx * dx + dy * dy < 16) return;   // a press that stays within 4px isn't a drag
+        st.moved = true;
+        w.classList.add('dragging');
+        document.documentElement.classList.add('sb-dragging');
+      }
+      var m = st.m;
+      off.x = st.ox + m[0] * dx + m[1] * dy;
+      off.y = st.oy + m[2] * dx + m[3] * dy;
+      put(off.x, off.y);
+    });
+    function end(e) {
+      if (!st || e.pointerId !== st.id) return;
+      st = null;
+      w.classList.remove('dragging');
+      document.documentElement.classList.remove('sb-dragging');
+    }
+    w.addEventListener('pointerup', end);
+    w.addEventListener('pointercancel', end);
+    w.addEventListener('lostpointercapture', end);
+    w.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  });
 })();

@@ -1,0 +1,170 @@
+/* Press page: hand-written, not exported from Readymag.
+   Its own look: a holographic-foil hero with the pull quotes, then the real clippings
+   (screenshots of each article) taped onto a green felt board. The foil and felt are the
+   site's own photographed textures (also used on /posters/ and /contact/).
+   Type: Arial 700 with tight tracking, OCR-A Std and PF Pixelscript (Adobe Fonts kit gay0edb). */
+:root {
+  --ink: #0d0c0a;
+  --yellow: #ffd000;
+  --navy: #153455;
+  --brick: #9c281b;
+  --red: #cc0000;
+  --card: #fffdf6;
+  --felt: #1f6b45;
+  --ocr: 'ocr-a-std', 'OCR A Std', 'OCR A Extended', 'OCR A', ui-monospace, monospace;
+  --script: 'pf-pixelscript', 'PF Pixelscript', cursive;
+  --sans: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font-family: var(--sans); overflow-x: hidden; background: var(--felt); }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+.page { width: min(1200px, 100% - 32px); margin: 0 auto; position: relative; }
+
+/* ---------- foil hero ---------- */
+.foil {
+  position: relative; overflow: hidden;
+  background: #cfc6f2 url("../img/image-69c915e6-91d0-4bc2-80d4-a3898a6c9014-30f10848.webp") center / cover no-repeat;
+  padding: 24px 0 90px;
+}
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.sb {
+  flex: none; display: grid; place-items: center;
+  width: 78px; height: 78px; border: 3px solid var(--ink); border-radius: 50%;
+  font: 700 31px/1 var(--sans); letter-spacing: -0.02em; text-decoration: none;
+  background: var(--yellow); transition: transform .2s ease;
+}
+.sb:hover { transform: rotate(-10deg); }
+.topbar .tilde { font: 400 15px/1.3 var(--ocr); letter-spacing: -0.08em; margin: 0; text-align: right; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 18px; }
+.hero h1 { position: relative; display: inline-block; margin: 0; font: 700 clamp(84px, 14.5vw, 210px)/.8 var(--sans); letter-spacing: -0.09em; padding-right: .1em; }
+.hero h1 .new {
+  position: absolute; right: -0.4em; top: -1.4em; white-space: nowrap;
+  font: 400 clamp(17px, 1.8vw, 23px)/1 var(--ocr); letter-spacing: -0.2em; color: var(--red); transform: rotate(-14deg);
+}
+.hero .script-line { margin: 18px 0 0; font: 400 clamp(30px, 3.6vw, 46px)/1 var(--script); letter-spacing: -0.04em; color: var(--navy); transform: rotate(-3deg); transform-origin: left; }
+.hero .sub { margin: 20px 0 0; max-width: 30em; font: 400 clamp(17px, 1.6vw, 20px)/1.4 var(--sans); letter-spacing: -0.02em; }
+
+/* the Argonaut front page, taped on */
+.cover { position: relative; margin: 0; transform: rotate(4deg); justify-self: center; width: min(100%, 420px); }
+.cover a { display: block; background: #fff; padding: 10px 10px 0; box-shadow: 0 22px 40px -18px rgba(0,0,0,.55); transition: transform .2s ease; }
+.cover a:hover { transform: rotate(-2deg) scale(1.02); }
+.cover figcaption { background: #fff; padding: 10px 2px 12px; font: 400 13px/1.35 var(--ocr); letter-spacing: -0.04em; }
+
+/* tape strips: one shared look for every taped thing */
+.taped::before {
+  content: ''; position: absolute; z-index: 2; top: -13px; left: 50%; width: 110px; height: 28px;
+  transform: translateX(-50%) rotate(-5deg); background: rgba(255, 208, 0, .82);
+  box-shadow: 0 1px 2px rgba(0,0,0,.15);
+}
+
+/* pull quotes on the foil */
+.quotes { list-style: none; margin: 90px 0 0; padding: 0; display: grid; gap: 70px; }
+.quotes > li { max-width: 900px; }
+.quotes > li:nth-child(2) { justify-self: end; text-align: right; }
+.quotes > li:nth-child(3) { justify-self: center; text-align: center; }
+.q { margin: 0; }
+.q blockquote { margin: 0; font: 700 clamp(34px, 5vw, 70px)/.94 var(--sans); letter-spacing: -0.07em; }
+.q blockquote::before { content: '\201C'; }
+.q blockquote::after { content: '\201D'; }
+.q figcaption { margin-top: 16px; }
+.label {
+  display: inline-block; background: var(--ink); color: #fff; padding: 6px 10px 5px;
+  font: 400 14px/1.3 var(--ocr); letter-spacing: -0.05em; transform: rotate(-1.5deg);
+}
+.label a { color: var(--yellow); text-underline-offset: 3px; }
+.label .show { font: 400 21px/1 var(--script); letter-spacing: -0.03em; color: #fff; white-space: nowrap; }
+
+/* ---------- felt board ---------- */
+.felt {
+  position: relative;
+  background: var(--felt) url("../img/image-d22676fc-fc72-427e-b6d6-2207ec739fed-8d9ab919.webp") center top / cover;
+  padding: 70px 0 40px; color: #fff;
+}
+.board-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 0 0 40px; }
+.board-head h2 { margin: 0; font: 700 clamp(46px, 7vw, 96px)/.9 var(--sans); letter-spacing: -0.08em; }
+.board-head p { margin: 0; font: 400 clamp(24px, 2.6vw, 32px)/1 var(--script); color: var(--yellow); transform: rotate(-3deg); }
+
+.board { columns: 3 320px; column-gap: 36px; }
+.clip { break-inside: avoid; position: relative; margin: 0 0 34px; padding-top: 16px; color: var(--ink); --tilt: -1.2deg; transform: rotate(var(--tilt)); transition: transform .2s ease; }
+.clip:nth-child(3n+2) { --tilt: 1.3deg; }
+.clip:nth-child(3n) { --tilt: -0.4deg; }
+.clip:nth-child(4n+1)::before { transform: translateX(-50%) rotate(4deg); left: 38%; }
+.clip.taped::before { top: 3px; }
+.clip:hover, .clip:focus-within { transform: rotate(0deg) translateY(-4px); z-index: 3; }
+.clip > a { display: block; text-decoration: none; background: var(--card); box-shadow: 0 16px 28px -16px rgba(0,0,0,.7); }
+.clip > a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+.clip img { width: 100%; border-bottom: 1px solid rgba(0,0,0,.12); }
+.cap { display: block; padding: 12px 14px 14px; }
+.cap .date { display: flex; justify-content: space-between; gap: 8px; font: 400 12px/1.3 var(--ocr); letter-spacing: -0.04em; text-transform: lowercase; }
+.cap .pub { display: block; margin-top: 6px; font: 700 22px/1 var(--sans); letter-spacing: -0.06em; }
+.cap .re { display: block; margin-top: 8px; font: 400 20px/1.1 var(--script); color: var(--brick); letter-spacing: -0.03em; }
+.cap .go { display: inline-block; margin-top: 10px; font: 400 13px/1 var(--ocr); letter-spacing: -0.04em; padding: 3px 5px; margin-left: -5px; }
+.clip > a:hover .go, .clip > a:focus-visible .go { background: var(--yellow); }
+.also { margin: 8px 4px 0; font: 400 12px/1.4 var(--ocr); letter-spacing: -0.04em; color: #fff; }
+.also a { text-underline-offset: 3px; }
+.also a:hover { color: var(--yellow); }
+
+/* typed index cards for the clippings without a picture */
+.index-card .cap { padding: 18px 16px 16px; background-image: linear-gradient(transparent 33px, rgba(204, 0, 0, .35) 33px, rgba(204, 0, 0, .35) 34px, transparent 34px); }
+.index-card .headline { display: block; margin-top: 14px; font: 400 16px/1.35 var(--ocr); letter-spacing: -0.05em; }
+.radio > a { background: var(--navy); color: #fff; }
+.radio .cap { background: none; }
+.radio .re { color: var(--yellow); }
+.radio .tilde { display: block; font: 400 14px/1 var(--ocr); letter-spacing: -0.08em; margin-bottom: 12px; }
+
+/* ---------- paper treatment: torn top/bottom edges, warm stock, real grain ---------- */
+.clip { filter: drop-shadow(0 10px 12px rgba(0,0,0,.38)) drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+.clip > a { position: relative; box-shadow: none; padding-top: 7px; padding-bottom: 7px;
+  background: #f6efdc url("img/paper-grain.png") 0 0 / 256px 256px; }
+.clip > a::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 60%, rgba(120, 90, 40, .16) 100%); }
+.clip img { mix-blend-mode: multiply; filter: sepia(.18) saturate(.92) contrast(.97); }
+.radio > a { background: var(--navy) url("img/paper-grain.png") 0 0 / 256px 256px; }
+.radio > a::after { background: radial-gradient(120% 90% at 50% 40%, transparent 60%, rgba(0, 0, 0, .25) 100%); }
+.clip:nth-child(4n+1) > a { clip-path: polygon(0% 0.9px, 3.23% 5.3px, 5.05% 3.5px, 7.32% 4.6px, 10.42% 0.7px, 11.69% 5.9px, 13.92% 5.3px, 15.13% 3.1px, 18.06% 1.6px, 21.53% 6.3px, 22.8% 0.2px, 25.3% 6.6px, 27.42% 1.5px, 29.63% 0.2px, 31.36% 3.1px, 33.75% 1.6px, 35.51% 1.5px, 37.81% 2.0px, 39.06% 5.9px, 41.6% 4.5px, 43.24% 6.9px, 46.51% 0.8px, 48.51% 5.1px, 51.41% 6.6px, 53.63% 5.8px, 56.43% 2.1px, 59.04% 6.2px, 62.28% 3.5px, 64.89% 0.2px, 66.67% 5.6px, 68.87% 1.2px, 71.38% 4.9px, 74.2% 2.6px, 76.45% 3.6px, 79.52% 3.6px, 81.67% 3.4px, 82.94% 0.3px, 85.83% 6.9px, 88.45% 2.8px, 90.06% 3.5px, 93.62% 5.4px, 96.11% 6.0px, 97.87% 3.6px, 100% 4.0px, calc(100% - 1.7px) 50%, 100% calc(100% - 5.6px), 97.02% calc(100% - 0.8px), 93.95% calc(100% - 3.7px), 91.9% calc(100% - 2.4px), 88.44% calc(100% - 6.5px), 85.43% calc(100% - 1.4px), 81.94% calc(100% - 1.3px), 80.62% calc(100% - 0.1px), 78.03% calc(100% - 2.6px), 74.94% calc(100% - 0.1px), 71.72% calc(100% - 5.2px), 70.46% calc(100% - 6.8px), 69.12% calc(100% - 4.9px), 66.77% calc(100% - 2.2px), 64.42% calc(100% - 5.7px), 62.47% calc(100% - 2.4px), 59.65% calc(100% - 0.0px), 57.0% calc(100% - 2.1px), 55.64% calc(100% - 1.0px), 54.04% calc(100% - 2.5px), 52.13% calc(100% - 6.3px), 48.61% calc(100% - 4.8px), 45.15% calc(100% - 1.4px), 42.32% calc(100% - 3.8px), 38.81% calc(100% - 2.0px), 35.52% calc(100% - 6.9px), 33.8% calc(100% - 1.5px), 30.51% calc(100% - 0.0px), 29.01% calc(100% - 4.3px), 27.47% calc(100% - 5.6px), 25.89% calc(100% - 5.4px), 22.49% calc(100% - 2.0px), 20.77% calc(100% - 0.1px), 18.19% calc(100% - 3.8px), 16.4% calc(100% - 3.3px), 14.93% calc(100% - 6.3px), 12.17% calc(100% - 6.6px), 9.86% calc(100% - 0.2px), 6.44% calc(100% - 5.2px), 2.98% calc(100% - 5.6px), 0% calc(100% - 4.4px), 0.9px 50%); }
+.clip:nth-child(4n+2) > a { clip-path: polygon(0% 3.3px, 2.78% 4.7px, 4.32% 0.1px, 6.42% 1.9px, 9.56% 4.8px, 12.21% 3.9px, 15.0% 1.0px, 17.25% 1.1px, 20.63% 0.4px, 23.79% 0.5px, 26.64% 2.4px, 28.81% 5.9px, 30.06% 0.4px, 33.45% 3.6px, 34.87% 6.9px, 38.34% 0.8px, 40.56% 0.9px, 42.51% 4.4px, 44.1% 4.9px, 45.42% 1.2px, 48.58% 2.8px, 50.79% 4.2px, 53.13% 2.7px, 54.4% 5.1px, 57.93% 6.8px, 60.72% 2.5px, 62.79% 4.8px, 65.61% 0.8px, 67.37% 2.5px, 69.8% 5.7px, 72.2% 0.2px, 75.37% 3.0px, 77.82% 1.6px, 80.04% 2.7px, 83.1% 0.7px, 85.62% 1.2px, 88.49% 0.3px, 90.35% 2.4px, 93.08% 0.4px, 95.38% 1.5px, 97.26% 3.3px, 100% 3.4px, calc(100% - 0.3px) 50%, 100% calc(100% - 0.7px), 96.68% calc(100% - 3.7px), 95.45% calc(100% - 1.2px), 93.64% calc(100% - 4.5px), 92.07% calc(100% - 5.4px), 88.62% calc(100% - 4.8px), 87.14% calc(100% - 6.4px), 84.44% calc(100% - 0.1px), 82.95% calc(100% - 0.7px), 81.51% calc(100% - 1.6px), 78.35% calc(100% - 4.6px), 75.27% calc(100% - 6.7px), 72.84% calc(100% - 2.2px), 70.68% calc(100% - 4.6px), 68.19% calc(100% - 2.6px), 66.01% calc(100% - 1.6px), 64.47% calc(100% - 0.2px), 62.07% calc(100% - 4.3px), 59.78% calc(100% - 5.6px), 57.44% calc(100% - 6.4px), 55.06% calc(100% - 5.9px), 53.83% calc(100% - 5.1px), 50.95% calc(100% - 0.5px), 48.64% calc(100% - 2.1px), 47.07% calc(100% - 1.6px), 44.62% calc(100% - 5.5px), 41.42% calc(100% - 6.8px), 40.11% calc(100% - 2.1px), 36.64% calc(100% - 4.5px), 34.42% calc(100% - 2.4px), 31.33% calc(100% - 1.8px), 29.39% calc(100% - 1.6px), 27.48% calc(100% - 4.4px), 25.18% calc(100% - 0.2px), 22.38% calc(100% - 5.7px), 19.03% calc(100% - 1.8px), 15.54% calc(100% - 5.5px), 13.59% calc(100% - 5.2px), 12.05% calc(100% - 2.3px), 10.13% calc(100% - 0.1px), 7.4% calc(100% - 1.8px), 4.63% calc(100% - 2.9px), 2.35% calc(100% - 2.9px), 0% calc(100% - 2.5px), 1.1px 50%); }
+.clip:nth-child(4n+3) > a { clip-path: polygon(0% 6.5px, 3.48% 6.2px, 4.88% 4.1px, 7.09% 3.7px, 8.61% 1.3px, 10.87% 1.5px, 13.17% 0.2px, 14.57% 5.0px, 16.78% 3.6px, 19.74% 2.5px, 21.08% 5.5px, 23.7% 4.6px, 26.39% 6.8px, 28.46% 5.3px, 30.54% 4.0px, 33.33% 2.2px, 34.73% 3.3px, 37.66% 4.1px, 39.93% 4.5px, 41.57% 1.2px, 43.54% 5.7px, 45.21% 0.8px, 46.65% 0.3px, 48.51% 4.0px, 51.68% 2.3px, 53.77% 2.0px, 55.7% 5.4px, 58.22% 1.8px, 59.67% 5.5px, 62.57% 5.8px, 64.34% 3.8px, 67.75% 4.1px, 71.22% 1.2px, 74.76% 0.4px, 76.96% 0.2px, 80.1% 4.8px, 83.64% 5.6px, 87.11% 3.8px, 90.68% 5.2px, 92.72% 6.8px, 94.82% 1.4px, 96.2% 3.3px, 97.87% 6.5px, 100% 1.5px, calc(100% - 1.9px) 50%, 100% calc(100% - 2.9px), 97.86% calc(100% - 0.7px), 95.19% calc(100% - 2.1px), 92.07% calc(100% - 0.4px), 90.86% calc(100% - 4.8px), 87.52% calc(100% - 3.9px), 84.46% calc(100% - 1.5px), 81.08% calc(100% - 4.1px), 78.65% calc(100% - 3.2px), 76.73% calc(100% - 4.8px), 74.2% calc(100% - 1.8px), 72.72% calc(100% - 2.4px), 71.39% calc(100% - 2.4px), 69.97% calc(100% - 3.4px), 66.93% calc(100% - 1.2px), 64.49% calc(100% - 3.6px), 62.43% calc(100% - 1.2px), 59.36% calc(100% - 2.5px), 57.31% calc(100% - 5.7px), 55.06% calc(100% - 2.2px), 52.86% calc(100% - 4.0px), 50.83% calc(100% - 5.5px), 49.6% calc(100% - 6.8px), 47.98% calc(100% - 7.0px), 46.14% calc(100% - 5.0px), 44.54% calc(100% - 3.7px), 41.47% calc(100% - 6.5px), 38.48% calc(100% - 2.1px), 36.34% calc(100% - 0.7px), 33.88% calc(100% - 4.9px), 31.12% calc(100% - 2.4px), 28.45% calc(100% - 1.8px), 25.7% calc(100% - 6.8px), 24.47% calc(100% - 6.9px), 21.7% calc(100% - 5.2px), 18.64% calc(100% - 5.9px), 17.25% calc(100% - 4.0px), 13.85% calc(100% - 0.5px), 11.47% calc(100% - 6.4px), 9.83% calc(100% - 5.7px), 7.73% calc(100% - 2.3px), 4.55% calc(100% - 0.5px), 2.88% calc(100% - 6.7px), 0% calc(100% - 4.5px), 0.9px 50%); }
+.clip:nth-child(4n+4) > a { clip-path: polygon(0% 3.7px, 2.61% 5.9px, 5.96% 6.2px, 8.04% 6.6px, 10.26% 2.1px, 11.68% 3.6px, 13.25% 1.9px, 15.92% 5.4px, 18.93% 0.6px, 20.27% 1.8px, 22.8% 5.9px, 25.92% 6.5px, 28.53% 4.5px, 30.43% 2.2px, 32.13% 3.7px, 34.78% 4.0px, 36.92% 3.0px, 38.72% 5.7px, 41.32% 5.2px, 44.46% 2.0px, 45.94% 2.0px, 49.32% 5.5px, 51.49% 5.4px, 53.52% 6.1px, 54.93% 5.2px, 58.49% 2.9px, 60.79% 0.9px, 62.65% 1.6px, 64.57% 0.5px, 66.48% 0.7px, 68.94% 2.8px, 70.69% 6.6px, 72.63% 3.7px, 75.98% 5.3px, 79.5% 4.3px, 82.79% 0.5px, 85.75% 2.4px, 87.72% 5.4px, 90.7% 2.4px, 92.77% 2.0px, 96.21% 4.3px, 98.04% 3.7px, 99.37% 1.9px, 100% 6.8px, calc(100% - 0.5px) 50%, 100% calc(100% - 0.5px), 97.01% calc(100% - 3.7px), 95.71% calc(100% - 1.7px), 93.79% calc(100% - 0.1px), 91.59% calc(100% - 1.8px), 89.89% calc(100% - 4.7px), 87.01% calc(100% - 0.6px), 85.75% calc(100% - 4.5px), 82.89% calc(100% - 0.2px), 81.06% calc(100% - 5.2px), 78.45% calc(100% - 5.3px), 76.01% calc(100% - 1.0px), 74.46% calc(100% - 5.6px), 71.96% calc(100% - 4.1px), 70.37% calc(100% - 4.6px), 68.11% calc(100% - 1.0px), 66.38% calc(100% - 7.0px), 63.01% calc(100% - 2.4px), 60.45% calc(100% - 6.2px), 57.99% calc(100% - 5.2px), 56.71% calc(100% - 5.9px), 53.6% calc(100% - 6.5px), 51.38% calc(100% - 6.0px), 50.11% calc(100% - 5.2px), 48.31% calc(100% - 5.1px), 46.54% calc(100% - 2.6px), 44.95% calc(100% - 4.8px), 42.71% calc(100% - 1.8px), 40.82% calc(100% - 2.9px), 38.53% calc(100% - 1.3px), 36.62% calc(100% - 5.4px), 35.22% calc(100% - 6.3px), 32.22% calc(100% - 1.8px), 29.88% calc(100% - 0.2px), 27.21% calc(100% - 6.7px), 24.36% calc(100% - 3.8px), 22.26% calc(100% - 0.1px), 19.8% calc(100% - 1.0px), 17.33% calc(100% - 4.3px), 15.59% calc(100% - 4.1px), 12.08% calc(100% - 3.3px), 9.14% calc(100% - 2.3px), 7.3% calc(100% - 2.4px), 5.69% calc(100% - 4.3px), 3.59% calc(100% - 4.9px), 2.23% calc(100% - 5.1px), 0% calc(100% - 4.5px), 0.9px 50%); }
+
+/* ---------- footer on the felt ---------- */
+.foot { margin-top: 30px; padding: 24px 0 50px; border-top: 2px dashed rgba(255,255,255,.6); display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 14px 24px; }
+.foot a.home { font: 700 clamp(32px, 4vw, 52px)/1 var(--sans); letter-spacing: -0.07em; text-decoration: none; color: var(--yellow); }
+.foot a.home:hover { color: #fff; }
+.foot p { margin: 0; font: 400 14px/1.4 var(--ocr); letter-spacing: -0.05em; }
+.foot p a { text-underline-offset: 3px; }
+
+/* ---------- draggable ASCII doodles ---------- */
+.doodle {
+  position: absolute; z-index: 4; margin: 0;
+  font: 400 15px/1.15 var(--ocr); letter-spacing: -0.04em; white-space: pre; color: var(--navy);
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.doodle.dragging { cursor: grabbing; }
+.d-cat { right: 3%; bottom: 36px; transform: rotate(-7deg); }
+.d-flower { right: 4%; bottom: 60px; color: var(--yellow); }
+.d-box { right: 2%; top: 40px; color: var(--yellow); }
+
+/* ---------- tablet / phone ---------- */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 50px; }
+  .cover { width: min(86%, 380px); }
+  .d-cat { display: none; }
+}
+@media (max-width: 600px) {
+  .foil { padding-bottom: 70px; }
+  .sb { width: 62px; height: 62px; font-size: 25px; }
+  .topbar .tilde { font-size: 13px; }
+  .hero h1 .new { right: 0; top: -1.6em; }
+  .quotes { margin-top: 70px; gap: 52px; }
+  .quotes > li:nth-child(n) { justify-self: start; text-align: left; }
+  .label { transform: none; }
+  .board { columns: 1; }
+  .clip:nth-child(n) { --tilt: -0.8deg; }
+  .clip:nth-child(even) { --tilt: 0.9deg; }
+  .d-box { display: none; }
+  .d-flower { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sb, .clip, .cover a { transition: none; } }
