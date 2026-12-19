@@ -189,3 +189,47 @@ img { display: block; max-width: 100%; height: auto; }
   .more-quotes { grid-template-columns: 1fr; margin-top: 56px; gap: 30px; }
   .more-quotes li:nth-child(n) { transform: none; }
 }
+
+/* Fringe 2025: the show's own review graphics, taped up in a row */
+.fringe { margin-top: 100px; }
+.fringe h2 { margin: 0; font: 700 clamp(30px, 4vw, 54px)/.95 var(--sans); letter-spacing: -0.07em; }
+.fringe h2 .show { font: 400 1.05em/1 var(--script); letter-spacing: -0.03em; color: var(--brick); }
+.fringe-sub { margin: 14px 0 0; max-width: 40em; font: 400 15px/1.4 var(--ocr); letter-spacing: -0.05em; }
+.posters { list-style: none; margin: 46px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+.poster { position: relative; background: #fff; padding: 8px; box-shadow: 0 20px 34px -18px rgba(0,0,0,.6); transform: rotate(-2deg); transition: transform .2s ease; }
+.poster:nth-child(2) { transform: rotate(1.5deg) translateY(24px); }
+.poster:nth-child(3) { transform: rotate(-1deg); }
+.poster:hover { transform: rotate(0) scale(1.03); z-index: 3; }
+.poster a { display: block; }
+.poster a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+
+/* kind words: notes pinned to the felt above the clippings */
+.kind { margin-bottom: 80px; }
+.notes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; align-items: start; }
+.note {
+  position: relative; color: var(--ink); background: #fbf7ec;
+  padding: 34px 26px 22px; transform: rotate(-1.4deg);
+  background-image: linear-gradient(transparent 22px, rgba(204,0,0,.4) 22px, rgba(204,0,0,.4) 23px, transparent 23px),
+                    repeating-linear-gradient(transparent 0 29px, rgba(21,52,85,.14) 29px 30px);
+  background-position: 0 0, 0 22px;
+  filter: drop-shadow(0 10px 12px rgba(0,0,0,.38));
+}
+.note:nth-child(even) { transform: rotate(1.2deg); margin-top: 36px; }
+.note::before { /* pushpin */
+  content: ''; position: absolute; top: 8px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff6a5a, var(--red) 55%, #7a0000);
+  box-shadow: 1px 3px 3px rgba(0,0,0,.4);
+}
+.note blockquote { margin: 0; font: 700 clamp(21px, 2.1vw, 28px)/1.07 var(--sans); letter-spacing: -0.05em; }
+.note blockquote::before { content: '\201C'; }
+.note blockquote::after { content: '\201D'; }
+.note .who { margin: 14px 0 0; font: 400 26px/1 var(--script); color: var(--brick); letter-spacing: -0.03em; }
+.note .who::before { content: '~ '; }
+@media (max-width: 860px) { .posters { grid-template-columns: 1fr 1fr; } .poster:nth-child(2) { transform: rotate(1.5deg); } }
+@media (max-width: 600px) {
+  .fringe { margin-top: 70px; }
+  .posters { grid-template-columns: 1fr; gap: 26px; }
+  .notes { grid-template-columns: 1fr; gap: 30px; }
+  .note:nth-child(even) { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .poster { transition: none; } }
