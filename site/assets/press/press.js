@@ -23,22 +23,35 @@
   });
 })();
 
-// Zigzag board: each right-hand clipping starts about halfway down the one before it.
+// Board: two columns on wide screens, each clipping going into whichever column is shorter
+// (so reading left-right, top-down stays roughly newest first and there are no empty patches).
 (function () {
   var board = document.querySelector('.board');
   if (!board) return;
-  function tuck() {
-    var clips = board.children;
-    for (var i = 1; i < clips.length; i += 2) {
-      var prev = clips[i - 1];
-      // pull it up beside the previous card, but never so far that the next left-hand card collides with that one
-      var up = Math.min(prev.offsetHeight * 0.55, clips[i].offsetHeight - 40);
-      clips[i].style.setProperty('--tuck', -Math.max(0, Math.round(up)) + 'px');
+  var clips = [].slice.call(board.children);
+  var mq = window.matchMedia('(min-width: 601px)');
+  function layout() {
+    var cols = [].slice.call(board.querySelectorAll(':scope > .col'));
+    if (!mq.matches) {
+      clips.forEach(function (c) { board.appendChild(c); });
+      cols.forEach(function (c) { c.remove(); });
+      board.classList.remove('cols');
+      return;
     }
+    if (!cols.length) {
+      cols = [document.createElement('div'), document.createElement('div')];
+      cols.forEach(function (c) { c.className = 'col'; board.appendChild(c); });
+      board.classList.add('cols');
+    }
+    clips.forEach(function (c) { cols[0].appendChild(c); });  // measure each at column width
+    var h = [0, cols[1].offsetTop - cols[0].offsetTop + 70];
+    clips.forEach(function (c) {
+      var i = h[0] <= h[1] ? 0 : 1;
+      cols[i].appendChild(c);
+      h[i] += c.offsetHeight + 46;
+    });
   }
   var t;
-  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(tuck, 150); });
-  window.addEventListener('load', tuck);
-  [].forEach.call(board.querySelectorAll('img'), function (img) { if (!img.complete) img.addEventListener('load', tuck); });
-  tuck();
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(layout, 150); });
+  layout();
 })();
