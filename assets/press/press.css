@@ -234,4 +234,12 @@ img { display: block; max-width: 100%; height: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .poster { transition: none; } }
 .note .ctx { margin: 0 0 10px; font: 400 13px/1.35 var(--ocr); letter-spacing: -0.05em; color: var(--navy); }
-.note:first-child blockquote { font-size: clamp(26px, 2.8vw, 38px); }
+/* one note per juror, all their quotes on it */
+.notes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 36px; }
+.note:nth-child(even) { margin-top: 30px; }
+.note blockquote { font-size: clamp(19px, 1.7vw, 24px); }
+.note blockquote + blockquote, .note blockquote + .ctx { margin-top: 18px; padding-top: 16px; border-top: 1px dashed rgba(13,12,10,.3); }
+.note blockquote + .ctx + blockquote { margin-top: 0; }
+.note:first-child blockquote:first-child { font-size: clamp(24px, 2.3vw, 32px); }
+@media (max-width: 980px) { .notes { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .notes { grid-template-columns: 1fr; } .note:nth-child(even) { margin-top: 0; } }
